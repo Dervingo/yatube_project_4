@@ -29,3 +29,6 @@ class Post(models.Model):
         null=True,
         related_name='posts'
     )
+
+    def __str__(self):
+        return f'{self.text[:50]}, {self.pub_date}, {self.author}'

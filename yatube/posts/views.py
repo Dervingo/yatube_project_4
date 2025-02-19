@@ -12,7 +12,11 @@ def index(request):
 
 
 def group_list(request):
-    return render(request, 'groups/group_list.html')
+    groups = Group.objects.all()
+    context = {
+        'groups': groups
+    }
+    return render(request, 'groups/group_list.html', context)
 
 
 def group_posts(request, slug):
@@ -22,5 +26,5 @@ def group_posts(request, slug):
         'group': group,
         'posts': posts,
     }
-    return render(request, 'posts/group_list.html', context)
+    return render(request, 'groups/group_posts.html', context)
 
