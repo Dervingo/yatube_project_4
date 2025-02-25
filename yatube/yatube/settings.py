@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'posts.apps.PostsConfig',
     'users.apps.UsersConfig',
-    'corb.apps.CorbConfig',
+    'core.apps.CoreConfig',
 ]
 
 MIDDLEWARE = [

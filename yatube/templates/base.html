@@ -13,7 +13,11 @@
     <meta name="msapplication-TileColor" content="#000">
     <meta name="theme-color" content="#ffffff">
     <!-- Подключен файл со стандартными стилями бустрап -->  
-    <title>{{title}}</title>
+    <title>
+      {% block title %}
+          Some title
+      {% endblock %}
+    </title>
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
   </head>
   <body>
