@@ -28,10 +28,13 @@ def group_list(request):
 def group_posts(request, slug):
     group = get_object_or_404(Group, slug=slug)
     # posts = Post.objects.filter(group=group).order_by('-pub_date')[:10]
-    posts = group.posts.order_by('-pub_date')[:10]
+    posts = group.posts.order_by('-pub_date')
+    paginator = Paginator(posts, MAX_POSTS_ON_PAGE)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
     context = {
         'group': group,
-        'posts': posts,
+        'page_obj': page_obj,
     }
     return render(request, 'groups/group_posts.html', context)
 

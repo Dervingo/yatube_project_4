@@ -7,7 +7,7 @@
     {% for post in page_obj %}
       <ul>
             <li>Автор: {{ post.author.get_fullname }} </li>
-            <li>Дата публикации: {{ post.pub_date }}</li>
+            <li>Дата публикации: {{ post.pub_date|date:"d.m.Y" }}</li>
       </ul>      
       <p> {{ post.text }} </p>
       {% if post.group.slug %}
