@@ -3,6 +3,7 @@ from django.core.paginator import Paginator
 
 from .models import Post, Group
 
+MAX_POSTS_ON_PAGE = 10
 
 def index(request):
     posts = Post.objects.order_by('-pub_date')
