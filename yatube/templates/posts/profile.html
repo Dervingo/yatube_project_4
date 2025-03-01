@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %} Профайл пользователя {{ user_obj.get_full_name }} {% endblock %}
+{% block content %}
+    <div class="container py-5">
+        <h1>Все посты пользователя {{user_obj.get_full_name}} </h1>
+        <h3>Всего постов: {{number_of_posts}}</h3>
+        {% for post in page_obj %}
+            <article>
+                <ul>
+                    <li>
+                        Автор: {{ post.author.get_full_name}}
+                        
+                        <a href="#"> все посты пользователя </a>
+                    </li>
+                    <li>
+                        Дата публикации:{{ post.pub_date }}
+                    </li>
+                </ul>
+                <p>
+                    {{post.text}}
+                </p>
+                <a href="#">подробная информация </a>
+            </article>
+            {% if post.group %}
+            <a href="{% url 'posts:posts_group_detail' post.group.slug %}">все записи группы</a>
+            {% endif %}
+            <hr>
+        {% endfor %}
+        {% include 'includes/paginator.html' %}
+        <!-- Остальные посты. после последнего нет черты -->
+        <!-- Здесь подключён паджинатор -->
+    </div>
+{% endblock %}

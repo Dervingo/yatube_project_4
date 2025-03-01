@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator
 
-from .models import Post, Group
+from .models import Post, Group, User
 
 MAX_POSTS_ON_PAGE = 10
 
@@ -38,3 +38,23 @@ def group_posts(request, slug):
     }
     return render(request, 'groups/group_posts.html', context)
 
+
+def profile(request, username):
+    user = get_object_or_404(User, username=username)
+    posts = user.posts.all()
+    paginator = Paginator(posts, MAX_POSTS_ON_PAGE)
+    number_page = request.GET.get('page')
+    page_obj = paginator.get_page(number_page)
+    number_of_posts = len(posts)
+    context = {
+        'page_obj': page_obj,
+        'user_obj': user,
+        'number_of_posts': number_of_posts,
+    }
+    return render(request, 'posts/profile.html', context)
+
+
+def post_detail(request, post_id):
+    context = {
+    }
+    return render(request, 'posts/post_detail.html', context)
