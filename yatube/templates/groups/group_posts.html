@@ -14,7 +14,7 @@
                     <li>Дата публикации: {{ post.pub_date|date:"d.m.Y" }}</li>  
                   </ul>      
                 <p> {{ post.text }} </p>
-                <a href="{% url 'posts:index' %}">все записи группы</a>
+                <a href="{% url 'posts:index' %}">На главную страницу</a>
                 <hr>
                       <!-- под последним постом нет линии -->
               {% endfor %}
