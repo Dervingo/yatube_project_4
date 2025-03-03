@@ -48,7 +48,7 @@ def profile(request, username):
     number_of_posts = len(posts)
     context = {
         'page_obj': page_obj,
-        'user_obj': user,
+        'author': user,
         'number_of_posts': number_of_posts,
     }
     return render(request, 'posts/profile.html', context)
