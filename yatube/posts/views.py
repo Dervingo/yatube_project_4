@@ -55,6 +55,12 @@ def profile(request, username):
 
 
 def post_detail(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+    author = post.author
+    number_of_posts = author.posts.count()
     context = {
+        'author': author,
+        'post': post,
+        'number_of_posts': number_of_posts,
     }
     return render(request, 'posts/post_detail.html', context)

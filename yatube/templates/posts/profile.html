@@ -2,8 +2,8 @@
 {% block title %} Профайл пользователя {{ author.get_full_name }} {% endblock %}
 {% block content %}
     <div class="container py-5">
-        <h1>Все посты пользователя: {{author.get_full_name}} </h1>
-        <h3>Всего постов: {{number_of_posts}}</h3>
+        <h1>Все посты пользователя: {{ author.get_full_name }} </h1>
+        <h3>Всего постов: {{ number_of_posts }}</h3>
         {% for post in page_obj %}
             <article>
                 <ul>
@@ -12,13 +12,13 @@
                         <a href="#"> все посты пользователя </a>
                     </li>
                     <li>
-                        Дата публикации:{{ post.pub_date|date:"d E Y"}}
+                        Дата публикации:{{ post.pub_date|date:"d E Y" }}
                     </li>
                 </ul>
                 <p>
-                    {{post.text}}
+                    {{ post.text }}
                 </p>
-                <a href="#">подробная информация </a>
+                <a href="{% url 'posts:post_detail' post.id %}">подробная информация </a>
             </article>
             {% if post.group %}
             <a href="{% url 'posts:posts_group_detail' post.group.slug %}">все записи группы</a>
