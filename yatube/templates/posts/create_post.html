@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %} Новая запись {{ author.get_full_name }} {% endblock %}
+{% block content %}
+<h1>Создание новой записи</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Добавить запись</button>
+</form>

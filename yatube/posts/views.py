@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator
+from django.http import HttpResponse
 
 from .models import Post, Group, User
 
@@ -64,3 +65,6 @@ def post_detail(request, post_id):
         'number_of_posts': number_of_posts,
     }
     return render(request, 'posts/post_detail.html', context)
+
+def post_create(request):
+    return HttpResponse('Создайте новый пост')
