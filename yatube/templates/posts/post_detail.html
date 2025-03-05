@@ -2,34 +2,41 @@
 {% block title %} Пост {{ post.text|truncatechars:30 }} {% endblock %}
 {% block content %}
     <main>
-        <div class="row">
-            <aside class="col-12 col-md-3">
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item">
-                        Дата публикации: {{ post.pub_date|date:"d E Y" }}
-                    </li>
-                    {% if post.group %}
-                    <li class="list-group-item">
-                        Группа: {{ post.group.title }}
-                        <a href="{% url 'posts:group_posts' post.group.slug %}"> все записи группы </a>
-                    </li>
-                    {% endif %}
-                    <li class="list-group-item">
-                        Автор: {{ post.author.get_full_name }}
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between alignitems-center">
-                        Всего постов автора: <span >{{ number_of_posts }}</span>
-                    </li>
-                    <li>
-                        <a href="{% url 'posts:profile' author.username %}"> Профайл пользователя </a>
-                    </li>
-                </ul>
-            </aside>
-            <article class="col-12 col-md-9">
-            <p>
-              {{ post.text }}
-            </p>
-            </article>
+        <div class="container py-5">
+            <div class="row">
+                <aside class="col-12 col-md-3">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            Дата публикации: {{ post.pub_date|date:"d E Y" }}
+                        </li>
+                        {% if post.group %}
+                        <li class="list-group-item">
+                            Группа: {{ post.group.title }}
+                            <a href="{% url 'posts:posts_group_detail' post.group.slug %}"> все записи группы </a>
+                        </li>
+                        {% endif %}
+                        <li class="list-group-item">
+                            Автор: {{ post.author.get_full_name }}
+                            
+                            
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between alignitems-center">
+                            Всего постов автора: <span >{{ number_of_posts }}</span>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="{% url 'posts:profile' post.author.username %}">все посты пользователя</a>
+                        </li>
+                    </ul>
+                </aside>
+                <article class="col-12 col-md-9">
+                <p>
+                {{ post.text }}
+                </p>
+                {% if post.author == user %}
+                <a class="btn btn-primary" href="{% url 'posts:edit' post.id %}"> редактировать запись</a> 
+                {% endif %}
+                </article>
+              </div>
         </div>
     </main>
 {% endblock %}

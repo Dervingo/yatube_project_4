@@ -1,8 +1,12 @@
-from django.shortcuts import render, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.http import HttpResponse
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render 
+from django.urls import reverse
 
-from .models import Post, Group, User
+from .forms import PostForm
+from .models import Group, Post, User
+
 
 MAX_POSTS_ON_PAGE = 10
 
@@ -66,5 +70,61 @@ def post_detail(request, post_id):
     }
     return render(request, 'posts/post_detail.html', context)
 
+
+@login_required
 def post_create(request):
-    return HttpResponse('Создайте новый пост')
+    if request.method == 'GET':
+        form = PostForm()
+        context = {
+            'form': form,
+        }
+        return render(request, 'posts/create_post.html', context)
+    if request.method == 'POST':
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post = Post()
+            post.text = form['text'].data
+            post.author = request.user
+            if form['group'].data:
+                pk = form['group'].data
+                try:
+                    group = get_object_or_404(Group, pk=pk)
+                    post.group = group
+                except Http404:
+                    post.group = None
+            post.save()
+            kwargs = {
+                'username': request.user.username
+            }
+            return redirect(reverse('posts:profile', kwargs=kwargs))
+        else:
+            context = {
+                'form': form
+            }
+            return render(request, 'posts/create_post.html', context)
+
+    raise ValueError(f'The {request.method} is the invalid method of request.' 
+                     'You can use GET or POST only')      
+
+
+@login_required
+def post_edit(request, post_id):
+    post = get_object_or_404(Post, pk=post_id)
+    author = post.author
+    user = request.user
+    if user == author:
+        if request.method == 'GET':
+            data = {
+                'text': post.text,
+                'group': post.group
+            }
+            form = PostForm(data)
+            context = {
+                'form': form,
+                'is_edit': True,
+                'post_id': post_id
+            }
+            return render(request, 'posts/create_post.html', context)
+    else: 
+        return redirect(reverse('posts:post_detail', kwargs={'post_id': post_id}))
+    raise ValueError(f'Error in post_edit{user}')
