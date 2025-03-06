@@ -107,13 +107,36 @@ def post_create(request):
                      'You can use GET or POST only')      
 
 
+# @login_required
+# def post_edit(request, post_id):
+#     post = get_object_or_404(Post, pk=post_id)
+#     author = post.author
+#     user = request.user
+#     if user == author:
+#         if request.method == 'GET':
+#             data = {
+#                 'text': post.text,
+#                 'group': post.group
+#             }
+#             form = PostForm(data)
+#             context = {
+#                 'form': form,
+#                 'is_edit': True,
+#                 'post_id': post_id
+#             }
+#             return render(request, 'posts/create_post.html', context)
+#     else: 
+#         return redirect(reverse('posts:post_detail', kwargs={'post_id': post_id}))
+#     raise ValueError(f'Error in post_edit{user}')
+
 @login_required
 def post_edit(request, post_id):
-    post = get_object_or_404(Post, pk=post_id)
+    post = get_object_or_404(Post,pk=post_id)
     author = post.author
     user = request.user
-    if user == author:
-        if request.method == 'GET':
+    if user != author:
+        return redirect(reverse('posts:post_detail', kwargs = {'post_id':post_id}))
+    if request.method == 'GET':
             data = {
                 'text': post.text,
                 'group': post.group
@@ -124,7 +147,5 @@ def post_edit(request, post_id):
                 'is_edit': True,
                 'post_id': post_id
             }
-            return render(request, 'posts/create_post.html', context)
-    else: 
-        return redirect(reverse('posts:post_detail', kwargs={'post_id': post_id}))
-    raise ValueError(f'Error in post_edit{user}')
+            return render(request, 'posts/post_update.html', context)
+    return render(request,'posts/post_update.html')
