@@ -134,8 +134,10 @@ def post_edit(request, post_id):
     post = get_object_or_404(Post,pk=post_id)
     author = post.author
     user = request.user
+    
     if user != author:
         return redirect(reverse('posts:post_detail', kwargs = {'post_id':post_id}))
+    
     if request.method == 'GET':
             data = {
                 'text': post.text,
@@ -148,4 +150,23 @@ def post_edit(request, post_id):
                 'post_id': post_id
             }
             return render(request, 'posts/post_update.html', context)
-    return render(request,'posts/post_update.html')
+    
+    if request.method == 'POST':    #post
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post.text = form['text'].data
+            pk = form['group'].data
+            if pk:
+                try:
+                    group = get_object_or_404(Group, pk=int(pk))
+                    post.group = group
+                except Http404:
+                    post.group = None
+            else:
+                post.group = None
+
+            post.save()
+            return redirect(reverse('posts:profile', kwargs={'username':author.username}))
+        else:
+            return render(request, 'posts/post_update.html', {'form':form})
+    raise ValueError(f'The {request.method} is not allowd for editida post')
