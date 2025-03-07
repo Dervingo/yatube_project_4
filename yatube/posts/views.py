@@ -79,12 +79,15 @@ def post_create(request):
             'form': form,
         }
         return render(request, 'posts/create_post.html', context)
+    
     if request.method == 'POST':
         form = PostForm(request.POST)
+
         if form.is_valid():
             post = Post()
             post.text = form['text'].data
             post.author = request.user
+
             if form['group'].data:
                 pk = form['group'].data
                 try:
@@ -96,6 +99,7 @@ def post_create(request):
             kwargs = {
                 'username': request.user.username
             }
+            post.save()
             return redirect(reverse('posts:profile', kwargs=kwargs))
         else:
             context = {
