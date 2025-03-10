@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %} Создать пост{% endblock %}
+{% block title %}Создать пост{% endblock %}
 {% block content %}
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -9,26 +9,45 @@
             Новый пост             
           </div>
           <div class="card-body">        
+            {% load user_filters %} {# Загружаем фильтры #}
+            {% if form.errors %}
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <div class="alert alert-danger">
+                    {{ error|escape }}
+                  </div>
+                {% endfor %}
+              {% endfor %}
+              {% for error in form.non_field_errors %}
+                <div class="alert alert-danger">
+                  {{ error|escape }}
+                </div>
+              {% endfor %}
+            {% endif %}
             <form method="post" action="{% url 'posts:create' %}">
-              <input type="hidden" name="csrfmiddlewaretoken" value="">            
-              <div class="form-group row my-3 p-3">
+              {% csrf_token %}
+              <div class="form-group row my-3">
                 <label for="id_text">
                   Текст поста                  
-                  <span class="required text-danger" >*</span>                  
+                  <span class="required text-danger">*</span>                  
                 </label>
-                <textarea name="text" cols="40" rows="10" class="form-control" required id="id_text">
-                </textarea>                
+                <textarea name="text" cols="40" rows="10" class="form-control" required id="id_text"></textarea>
                 <small id="id_text-help" class="form-text text-muted">
                   Текст нового поста
-                </small>                  
+                </small>
               </div>            
-              <div class="form-group row my-3 p-3">
+              <div class="form-group row my-3">
                 <label for="id_group">
                   Группа                  
                 </label>
                 <select name="group" class="form-control" id="id_group">
                   <option value="" selected>---------</option>
-                  <option value="1">Группа: Лев Толстой – зеркало русской революции</option>
+                  <option value="1">Russian autors</option>
+                  <option value="2">group 1</option>
+                  <option value="3">group 2</option>
+                  <option value="4">group 3</option>
+                  <option value="6">Group</option>
+                  <option value="7">Fantastic</option>
                 </select>
                 <small id="id_group-help" class="form-text text-muted">
                   Группа, к которой будет относиться пост
