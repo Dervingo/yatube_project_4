@@ -1,12 +1,14 @@
 
 from django.urls import path
-from django.contrib.auth.views import LogoutView, LoginView, PasswordChangeView ,PasswordChangeDoneView, PasswordResetView, PasswordResetDoneView
+from django.contrib.auth.views import LogoutView, LoginView, PasswordChangeView ,PasswordChangeDoneView, PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView
 
 from . import views
 
 app_name = 'users'
 
 urlpatterns = [
+    path('login/', LoginView.as_view(template_name='users/login.html'),
+          name='login'),
     path('logout/', LogoutView.as_view(
         template_name='users/logged_out.html'),
         name='logout'
@@ -30,8 +32,16 @@ urlpatterns = [
         template_name='users/password_reset_done.html'),
         name='password_reset_done'
     ),
-    
-    path('login/', LoginView.as_view(template_name='users/login.html'), name='login'),
+
+    path('reset/<uidb64>/<token>/', PasswordResetConfirmView.as_view(
+        template_name='users/password_reset_confirm.html'),
+        name='password_reset_confirm'
+    ),
+
+    path('reset/done/', PasswordResetCompleteView.as_view(
+        template_name='users/password_reset_complete.html'),
+        name='password_reset_complete'
+    ),
 
     # path('v1/logout/', LogoutView.as_view(template_name='users/test.html'), name='test'),
 ]
