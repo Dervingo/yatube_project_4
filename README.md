@@ -1,15 +1,47 @@
 # Project Yatube
 
 ### Description
-
 Yatube is a social network designed for sharing and discussing posts. Users can create accounts, post content, comment on others' posts, and follow other users. The platform aims to provide a user-friendly interface for seamless interaction and engagement among users. It is built using Django and follows best practices for web development.
 
+### Technologies used
+python version: 3.9.12
+
+Django verison: 2.2.19
+
+### Author project
+Buchneva Darya
+
+My GitHub is [here](https://github.com/DARK9DEATH)
+
 ## How to Start the Project
+Here I will tell you how to launch the project. Commands will be written for Windows only.
+
+### Create the virtual environment
+To create a virtual environment, you need to enter the command.
+
+Windows:
+```
+py -3.9 -m venv .venv 
+```
+Linux:
+```
+python3 -m venv .venv 
+```
+MAC:
+```
+pythom -3.9 -m venv .venv 
+```
 
 ### Activate the virtual environment
 First, you need to activate the virtual environment in order to continue working with the project.
-``` 
-source .venv/Scripts/activate
+
+Windows: 
+```
+source .venv\Scripts\activate
+```
+Lynix and MAC: 
+```
+.venv/bin/activate 
 ```
 
 ### Install Dependencies
