@@ -39,7 +39,7 @@ Windows:
 ```
 source .venv\Scripts\activate
 ```
-Lynix and MAC: 
+Linux and MAC: 
 ```
 .venv/bin/activate 
 ```
@@ -76,7 +76,7 @@ After installing the dependencies and applying migrations, you can run the devel
 ```
 python manage.py runserver
 ```
-Open your web browser and go to http://127.0.0.1:8000/ to access the application.
+Open your web browser and go to [Link for further work](http://127.0.0.1:8000/) to access the application.
 
 ### Branch Management
 
@@ -87,6 +87,10 @@ git checkout <branch_name>
 To merge a branch into the main branch, first switch to the main branch:
 ```
 git checkout main
+```
+or 
+```
+git switch -
 ```
 Then, use the merge command:
 ```
