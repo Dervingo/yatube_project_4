@@ -16,3 +16,11 @@ class StaticURLTests(TestCase):
         response = self.guest_client.get('/')
         # Утверждаем, что для прохождения теста код должен бытьравен 200
         self.assertEqual(response.status_code, 200)
+
+    # def test_index(self):
+    #     response = self.guest_client.get('/')
+    #     self.assertEqual(response.status_code, 200)
+
+    #     excepted_title = 'Последние обновления на сайте'
+    #     self.assertIn(excepted_title, response.content)    #не работает
+        

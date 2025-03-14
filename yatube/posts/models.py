@@ -24,9 +24,9 @@ class Group(models.Model):
 
     )
     class Meta:
-        ordering=('title',)
-        verbose_name='Группа'
-        verbose_name_plural='Группы'
+        ordering = ('title', )
+        verbose_name = 'Группа'
+        verbose_name_plural = 'Группы'
 
     def __str__(self):
         return self.title
