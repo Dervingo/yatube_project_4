@@ -1,28 +1,38 @@
 from django.db import models
 from django.contrib.auth import get_user_model
 
+from pytils.translit import slugify
+
 
 User = get_user_model() 
 
 
 class Group(models.Model):
     title = models.CharField(
+        unique=True,
         max_length=100,
         verbose_name='Название группы',
         help_text='Размер поля не должен превышать 100 символов.'
     )
     slug = models.SlugField(
         unique=True,
+        blank=True, 
+        null=True,
         verbose_name='Краткий тег группы',
-        max_length=10,
-        help_text='Тег не должен содержать не более 10 символов.'
+        help_text=('Поле не обязательное для заполнения, '
+                    'оно может сгенирироваться само.')
         )
     description = models.TextField(
         max_length=500,
         verbose_name='Описание поста',
         help_text='Описание поста не должно содержать не более 500 символов.'
-
     )
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)[:100]
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ('title', )
         verbose_name = 'Группа'
