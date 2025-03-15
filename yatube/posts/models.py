@@ -3,6 +3,7 @@ from django.contrib.auth import get_user_model
 
 from pytils.translit import slugify
 
+MAX_length_slug = 100
 
 User = get_user_model() 
 
@@ -30,7 +31,7 @@ class Group(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)[:100]
+            self.slug = slugify(self.title)[:MAX_length_slug]
         super().save(*args, **kwargs)
 
     class Meta:
