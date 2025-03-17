@@ -3,7 +3,7 @@ from django.test import TestCase
 from posts.models import Group, MAX_length_slug
 
 
-class GroupModelTest(TestCase):
+class GroupModelTests(TestCase):
     """Тестовый набор для тестирования модели Group."""
 
     @classmethod
