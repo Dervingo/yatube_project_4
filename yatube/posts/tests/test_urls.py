@@ -73,5 +73,24 @@ class PostsURLTests(TestCase):
         response = self.authorized_client.get(f'/group/{PostsURLTests.group.slug}/')
         self.assertTemplateUsed(response, 'groups/group_posts.html')
 
+    #create post
+    def test_create_post_url_redirect_guest(self):
+        """Проверка статуса по созданию поста для гостя."""
+        response = self.guest_client.get('/create/')
+        self.assertEqual(response.status_code, HTTPStatus.FOUND)
+    
+    def test_create_post_url_redirect_guest_on_login(self):
+        """проверка ручки по созданию сайта для гостя."""
+        response = self.guest_client.get('/create/', follow=True)
+        self.assertRedirects(response, '/auth/login/?next=/create/')
 
+    def test_create_post_url_redirect_authorized(self):
+        """Проверка статуса по созданию поста для авторизованного пользователя."""
+        response = self.authorized_client.get('/create/')
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+
+    def test_create_post_url_redirect_template_authorized(self):
+        """Проверка ручки по созданию поста для авторизованного пользователяю."""
+        response = self.authorized_client.get('/create/')
+        self.assertTemplateUsed(response, 'posts/create_post.html')
         

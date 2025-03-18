@@ -1,4 +1,4 @@
-SDjango==2.2.19
+Django==2.2.19
 pytils==0.4.1
 pytz==2025.1
 sqlparse==0.5.3
