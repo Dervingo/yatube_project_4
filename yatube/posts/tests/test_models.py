@@ -1,6 +1,6 @@
 from django.test import TestCase
 
-from posts.models import Group, MAX_length_slug
+from posts.models import Group, MAX_LENGTH_SLUG
 
 
 class GroupModelTests(TestCase):
@@ -57,7 +57,7 @@ class GroupModelTests(TestCase):
         """Проверка, что длина slug для группы соответствует const, заданной в MAX_length_slug."""
         group = GroupModelTests.group_title_with_lenght_more_100
         actual_length_slug = len(group.slug)
-        excepted_length_slug = MAX_length_slug 
+        excepted_length_slug = MAX_LENGTH_SLUG
         self.assertEqual(actual_length_slug, excepted_length_slug)
 
     def test_group_slug_verbose_name(self):

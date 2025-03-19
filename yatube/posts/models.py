@@ -21,6 +21,7 @@ class Group(models.Model):
     )
     slug = models.SlugField(
         unique=True,
+        max_length=MAX_LENGTH_SLUG,
         blank=True, 
         null=True,
         verbose_name='Краткий тег группы',
