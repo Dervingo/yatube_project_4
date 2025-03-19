@@ -3,7 +3,11 @@ from django.contrib.auth import get_user_model
 
 from pytils.translit import slugify
 
-MAX_length_slug = 100
+MAX_LENGTH_SLUG = 100
+MAX_LENGTH_TEXT = 50
+MAX_LENGTH_TITLE = 100
+MAX_LENGTH_DESCRIPTION = 500
+MAX_LENGTH_TEXT_POST = 200
 
 User = get_user_model() 
 
@@ -11,7 +15,7 @@ User = get_user_model()
 class Group(models.Model):
     title = models.CharField(
         unique=True,
-        max_length=100,
+        max_length=MAX_LENGTH_TITLE,
         verbose_name='Название группы',
         help_text='Размер поля не должен превышать 100 символов.'
     )
@@ -24,14 +28,14 @@ class Group(models.Model):
                     'оно может сгенирироваться само.')
         )
     description = models.TextField(
-        max_length=500,
+        max_length=MAX_LENGTH_DESCRIPTION,
         verbose_name='Описание поста',
         help_text='Описание поста не должно содержать не более 500 символов.'
     )
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)[:MAX_length_slug]
+            self.slug = slugify(self.title)[:MAX_LENGTH_SLUG]
         super().save(*args, **kwargs)
 
     class Meta:
@@ -45,7 +49,7 @@ class Group(models.Model):
 
 class Post(models.Model):
     text = models.TextField(
-        max_length=200,
+        max_length=MAX_LENGTH_TEXT_POST,
         verbose_name='Текст поста',
         help_text='Текстовое поле, размер не превышает 200 символов.'
     )
@@ -61,7 +65,7 @@ class Post(models.Model):
     )
     group = models.ForeignKey(
         Group, 
-        on_delete=models.DO_NOTHING, 
+        on_delete=models.SET_NULL,
         blank=True, 
         null=True,
         related_name='posts',
@@ -75,4 +79,4 @@ class Post(models.Model):
         verbose_name_plural='Посты'
 
     def __str__(self):
-        return f'{self.text[:50]}, {self.pub_date}, {self.author}'
+        return f'{self.text[:MAX_LENGTH_TEXT]}, {self.pub_date}, {self.author}'
