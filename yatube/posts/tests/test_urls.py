@@ -31,10 +31,8 @@ class PostsURLTests(TestCase):
 
     #homepage
     def test_homepage_url_exists_desired_location(self):
-        """Проверка статуса homepage"""
-        # Делаем запрос к главной странице и проверяем статус
+        """Проверка статуса homepage для гостя."""
         response = self.guest_client.get('/')
-        # Утверждаем, что для прохождения теста код должен быть равен 200
         self.assertEqual(response.status_code, HTTPStatus.OK)
 
     def test_homepage_url_exists_corect_template(self):

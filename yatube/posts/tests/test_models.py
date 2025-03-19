@@ -1,6 +1,6 @@
-from django.test import TestCase
+from django.test import TestCase, Client
 
-from posts.models import Group, MAX_LENGTH_SLUG
+from posts.models import Group, Post, User, MAX_LENGTH_SLUG, MAX_LENGTH_TEXT
 
 
 class GroupModelTests(TestCase):
@@ -15,13 +15,11 @@ class GroupModelTests(TestCase):
             slug='slug-1'
         )
 
-        super().setUpClass()
         cls.group_without_slug = Group.objects.create(
             title='Заголовок1',
             description='Описание'
         )
 
-        super().setUpClass()
         cls.group_title_with_lenght_more_100 = Group.objects.create(
             title='a' * 110,
             description='Описание'
@@ -94,3 +92,65 @@ class GroupModelTests(TestCase):
             'содержать не более 500 символов.'
         )
         self.assertEqual(help_text, expected_help_text)
+
+
+class PostModelsTests(TestCase):
+    """Тестовый набор для тестирования модели Post."""
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.group = Group.objects.create(
+            title='Test Group', 
+            slug='test-group', 
+            description='Test description'
+        )
+        cls.user = User.objects.create_user(
+            username='Username Test',
+            password='testpassword'  
+        )
+        cls.post = Post.objects.create(
+            text='Test text',
+            author=cls.user,
+            group=cls.group
+        )
+
+    def setUp(self):
+        self.guest_client = Client()
+        print('Create client')
+
+        self.authorized_client = Client()
+        self.authorized_client.force_login(self.user)
+
+    def tearDown(self):
+        print('Delete client')
+
+    def test_str_method(self):
+        """Тест на корректность работы метода __str__"""
+        post = Post.objects.create(
+            text='Тестовый текст поста',
+            author=self.user,
+            group=self.group
+        )
+        expected_str = f'{post.text[:MAX_LENGTH_TEXT]}, {post.pub_date}, {post.author}'
+        self.assertEqual(str(post), expected_str)
+
+    #text
+    def test_post_text_verbose_name(self):
+        """Проверка, что verbose_name будет равно строке 'Текст поста'."""
+        post = PostModelsTests.post
+        verbose_name = post._meta.get_field('text').verbose_name
+        expected_verbose_name = 'Текст поста'
+        self.assertEqual(verbose_name, expected_verbose_name)
+
+    def test_post_text_help(self):
+        """Проверка, что text_help будет равно строке 'Текстовое поле, размер не превышает 200 символов.'."""
+        post = PostModelsTests.post
+        verbose = post._meta.get_field('text').help_text
+        self.assertEqual(verbose, 'Текстовое поле, размер не превышает 200 символов.')
+
+    #group
+    def test_post_group_
+
+
+
+
