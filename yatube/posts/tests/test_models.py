@@ -145,11 +145,32 @@ class PostModelsTests(TestCase):
     def test_post_text_help(self):
         """Проверка, что text_help будет равно строке 'Текстовое поле, размер не превышает 200 символов.'."""
         post = PostModelsTests.post
-        verbose = post._meta.get_field('text').help_text
-        self.assertEqual(verbose, 'Текстовое поле, размер не превышает 200 символов.')
+        verbose_name = post._meta.get_field('text').help_text
+        expected_verbose_name = 'Текстовое поле, размер не превышает 200 символов.'
+        self.assertEqual(verbose_name, expected_verbose_name)
 
     #group
-    def test_post_group_
+    # def test_post_group_verbose_name(self):
+    #     """Проверка, что verbose_name for group бдует равно строке 'Название группы'."""
+    #     group = PostModelsTests.group
+    #     verbose_name = group._meta.get_field('group').verbose_name
+    #     expected_verbose_name = 'Название группы'
+    #     self.assertEqual(verbose_name, expected_verbose_name)
+
+    # def test_post_group_help_text(self):
+    #     """Проверка, что help_text будет равно строке 'Необязательное поле. Длина названия не более 100 символов'."""
+    #     group = PostModelsTests.group
+    #     verbose_name = group._meta.get_field('group').help_text
+    #     expected_verbose_name = 'Необязательное поле. Длина названия не более 100 символов'
+    #     self.assertEqual(verbose_name, expected_verbose_name)
+
+    #author
+    def test_post_author_verbose_name(self):
+        """Проверкаб что verbose_name совпадает со строкой 'Автор поста'."""
+        post = PostModelsTests.post
+        verbose_name = post._meta.get_field('author').verbose_name 
+        expected_verbose_name='Автор поста'
+        self.assertEqual(verbose_name, expected_verbose_name)
 
 
 
